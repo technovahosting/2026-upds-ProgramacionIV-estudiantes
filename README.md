@@ -1,0 +1,51 @@
+# Programación IV – UPDS
+
+Material para los estudiantes de **Programación IV (Presencial/Noche/F89333)**, carrera de Ingeniería de
+Sistemas, Universidad Privada Domingo Savio, sede Santa Cruz.
+
+| Dato | Valor |
+|---|---|
+| Docente | David Serrudo Terrazas |
+| Periodo | 2026 / 2 / 5 |
+| Fechas | 27 de noviembre al 23 de diciembre de 2026 |
+| Horario | 19:00 a 22:00 |
+| Aula | Laboratorio LAB05 |
+
+## Contenido
+
+1. [Información general de la asignatura](01-informacion-general.md)
+2. [Normas de la asignatura](02-normas.md)
+3. [Contenidos y evaluación](03-contenidos-y-evaluacion.md)
+4. [Proyecto formativo](04-proyecto-formativo.md) ([PDF](Proyecto%20formativo.pdf))
+5. [Actividades, valoraciones y entregable final](05-actividades.md)
+
+## Qué se evalúa
+
+| Criterio | Peso | Qué debes lograr |
+|---|---|---|
+| 1 | 20 % | Desarrollar interfaces de usuario acordes al sistema y a lo que pide el cliente, con usabilidad. |
+| 2 | 30 % | Emplear patrones de diseño para resolver casos especiales de implementación de código. |
+| 3 | 40 % | Aplicar principios de calidad de sistemas en el ciclo de desarrollo de software. |
+| 4 | 10 % | Se comunicará en clase. |
+
+La nota final es sobre 100 puntos y se aprueba con 51.
+
+## Calendario de entregas
+
+| Fecha | Entrega | Modalidad | Puntos |
+|---|---|---|---|
+| Mié 2 dic 2026 | Actividad 01 – Interfaz de usuario | Individual | 10 |
+| Lun 7 dic 2026 | Actividad 02 – Patrones de diseño | Individual | 10 |
+| Mié 9 dic 2026 | Valoración 01 – Interfaz (en clase) | Individual | 10 |
+| Lun 14 dic 2026 | Actividad 03 – Plan de calidad | Grupal | 20 |
+| Mié 16 dic 2026 | Actividad 04 – Investigación | Individual | 10 |
+| Vie 18 dic 2026 | Valoración 02 – Patrones (en clase) | Individual | 20 |
+| Mar 22 dic 2026 | Entregable final – Proyecto formativo | Grupal | 20 |
+
+La defensa del proyecto es en clase el 22 y 23 de diciembre.
+
+## Cómo se entrega
+
+Todos los trabajos se suben al aula virtual de la universidad, en PDF con formato APA 7 y con el nombre
+`nombre.apellido.pdf`. Este repositorio es solo de consulta: si algo difiere del aula virtual, vale lo que
+dice el aula virtual.

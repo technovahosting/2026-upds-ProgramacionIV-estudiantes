@@ -1,0 +1,579 @@
+<meta charset="utf-8">
+<title>Laboratorio de Login Seguro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: banco de trabajo. Arriba el asistente para armar el portal; abajo, en dos columnas,
+   el portal dentro de un navegador simulado y el recorrido del dato del formulario a la base de datos. */
+:root{
+  --bg:#eef1f6; --surface:#ffffff; --sunk:#e4e9f1; --ink:#152033; --muted:#566378; --line:#cfd7e3;
+  --accent:#1f4fd1; --accent-ink:#ffffff; --accent-soft:#dfe8fc;
+  --ok:#136c41; --ok-bg:#dcf2e5; --bad:#b0241c; --bad-bg:#fbe2df; --warn:#8a5a00; --warn-bg:#fcefc9;
+  --star:#d99a00;
+  --code:#101a29; --code-ink:#d8e2f0; --code-dim:#7f8da3; --code-kw:#8ab4ff; --code-str:#a5e3b5; --code-hi:#f8c555;
+  --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --f-body:"Inter","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0d131c; --surface:#161f2c; --sunk:#1d2838; --ink:#e7ecf4; --muted:#9ba9bc; --line:#2c394c;
+  --accent:#86a8ff; --accent-ink:#0b1430; --accent-soft:#1d2c52;
+  --ok:#6fd6a0; --ok-bg:#12331f; --bad:#ff9a90; --bad-bg:#3d1714; --warn:#f2c661; --warn-bg:#3a2c08;
+  --star:#f2c14e; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0d131c; --surface:#161f2c; --sunk:#1d2838; --ink:#e7ecf4; --muted:#9ba9bc; --line:#2c394c;
+  --accent:#86a8ff; --accent-ink:#0b1430; --accent-soft:#1d2c52;
+  --ok:#6fd6a0; --ok-bg:#12331f; --bad:#ff9a90; --bad-bg:#3d1714; --warn:#f2c661; --warn-bg:#3a2c08;
+  --star:#f2c14e; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-body);margin:0}
+.wrap{max-width:1300px;margin:0 auto;padding-block:18px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;line-height:1.2}
+h1{font-size:1.5rem} h2{font-size:1.12rem} h3{font-size:.95rem}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-size:.85em}
+.muted{color:var(--muted)} .small{font-size:.86rem}
+
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start;justify-content:space-between}
+.top .lead{max-width:62ch;color:var(--muted);font-size:.92rem;margin-top:4px}
+.badge{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:99px}
+.stars{font-family:var(--f-display);font-weight:700;display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 13px;white-space:nowrap}
+.stars i{color:var(--star);font-style:normal;font-size:1.15rem;letter-spacing:1px}
+
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:8px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:5px 11px;font-size:.85rem;font-weight:500}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:18px;min-width:0}
+@media (max-width:920px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* ----- asistente ----- */
+.steps{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:7px;font-size:.85rem;color:var(--muted);padding:4px 12px 4px 4px;border-radius:99px;border:1px solid var(--line)}
+.steps li b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--sunk);font-size:.76rem;font-weight:700}
+.steps li.on{color:var(--ink);border-color:var(--accent);background:var(--accent-soft)}
+.steps li.on b,.steps li.done b{background:var(--accent);color:var(--accent-ink)}
+.wiz-body{display:flex;flex-direction:column;gap:14px;min-height:150px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:13px;display:flex;flex-direction:column;gap:4px}
+.opt:hover{border-color:var(--accent)}
+.opt strong{font-family:var(--f-display);font-size:1rem}
+.opt span{font-size:.84rem;color:var(--muted)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.field{display:flex;flex-direction:column;gap:5px;max-width:420px}
+.field label{font-size:.82rem;font-weight:600;color:var(--muted)}
+.field input[type=text],.field select{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 11px;width:100%}
+.sw{display:flex;gap:9px;flex-wrap:wrap}
+.sw button{width:36px;height:36px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
+.checks{display:flex;flex-wrap:wrap;gap:10px 18px}
+.checks label{display:flex;gap:7px;align-items:flex-start;max-width:46ch;font-size:.9rem}
+.checks input{margin-top:3px}
+.navrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+
+/* ----- navegador simulado (siempre claro: es la foto de un sitio) ----- */
+.browser{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f3f5f9;color:#1b2432;box-shadow:0 10px 30px rgba(20,30,50,.14)}
+.chrome{display:flex;align-items:center;gap:9px;background:#dfe4ec;padding:9px 12px;border-bottom:1px solid #c7cfdb}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#bcc5d4}
+.dots i:nth-child(1){background:#f06a5a}.dots i:nth-child(2){background:#f4c04e}.dots i:nth-child(3){background:#5fc26a}
+.addr{flex:1;min-width:0;background:#fff;border:1px solid #c7cfdb;border-radius:7px;padding:5px 11px;font:400 .82rem/1.3 var(--f-mono);color:#475468;display:flex;align-items:center;gap:7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.addr svg{flex:0 0 auto}
+.site{padding:22px}
+.site .site-top{display:flex;align-items:center;gap:11px;padding-bottom:16px;border-bottom:1px solid #d7deea;margin-bottom:18px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-weight:700;font-size:1.3rem}
+.site h3{color:#1b2432;font-size:1.15rem}
+.site .tag{color:#5a6678;font-size:.82rem}
+.loginbox{max-width:340px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.loginbox h4{font-family:var(--f-display);text-align:center;font-size:1.05rem;margin:0}
+.lf{display:flex;flex-direction:column;gap:5px}
+.lf label{font-size:.8rem;font-weight:600;color:#475468}
+.lf input{border:1px solid #c2ccda;border-radius:8px;padding:9px 11px;background:#fff;color:#1b2432;width:100%}
+.lf input:focus{outline:2px solid currentColor;outline-offset:1px}
+.site .go{color:#fff;border:0;border-radius:8px;padding:10px;font-weight:700;font-family:var(--f-display)}
+.sitemsg{border-radius:8px;padding:10px 12px;font-size:.88rem;display:none}
+.sitemsg.show{display:block}
+.sitemsg.ok{background:#dcf2e5;color:#136c41;border:1px solid #9fdcbc}
+.sitemsg.bad{background:#fbe2df;color:#b0241c;border:1px solid #efb4ad}
+.sitemsg.win{background:#fcefc9;color:#8a5a00;border:1px solid #e9cf86}
+.hint{font-size:.78rem;color:#5a6678;text-align:center}
+
+/* ----- recorrido del dato ----- */
+.mode{display:flex;gap:6px;background:var(--sunk);padding:4px;border-radius:10px}
+.mode button{border:0;background:transparent;padding:7px 12px;border-radius:7px;font-weight:600;color:var(--muted);font-size:.86rem;flex:1}
+.mode button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.pipe{display:flex;flex-direction:column;gap:0}
+.stn{display:grid;grid-template-columns:40px 1fr;gap:12px;opacity:.5;transition:opacity .25s}
+.stn.lit{opacity:1}
+.stn .rail{display:flex;flex-direction:column;align-items:center}
+.stn .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;background:var(--sunk);color:var(--muted);flex:0 0 auto}
+.stn.lit .num{background:var(--accent);color:var(--accent-ink)}
+.stn .line{flex:1;width:2px;background:var(--line);margin:3px 0}
+.stn:last-child .line{display:none}
+.stn .body{padding-bottom:16px;min-width:0}
+.stn h3{margin-bottom:3px}
+.stn .what{font-size:.86rem;color:var(--muted);margin-bottom:7px}
+
+.code{background:var(--code);color:var(--code-ink);border-radius:9px;padding:11px 13px;font-family:var(--f-mono);font-size:.82rem;line-height:1.55;overflow-x:auto;white-space:pre;margin:0}
+.code .kw{color:var(--code-kw)} .code .str{color:var(--code-str)} .code .dim{color:var(--code-dim)}
+.code .hi{background:rgba(248,197,85,.22);color:var(--code-hi);border-radius:3px;padding:1px 2px;font-weight:600}
+.code .danger{background:rgba(255,120,110,.22);color:#ff9a90;border-radius:3px;padding:1px 2px;font-weight:600}
+
+/* tabla resultado consulta */
+.qt{border-collapse:collapse;width:100%;font-size:.82rem;min-width:360px}
+.qt th,.qt td{border:1px solid var(--line);padding:5px 9px;text-align:left}
+.qt th{background:var(--sunk);font-weight:700}
+.qt td.mono{font-family:var(--f-mono)}
+.qt tr.leak td{background:var(--bad-bg)}
+.scrollx{overflow-x:auto}
+
+.verdict{border-radius:9px;padding:11px 13px;font-size:.9rem;border:1px solid var(--line)}
+.verdict.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.verdict.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.verdict b{font-family:var(--f-display)}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 11px;font-family:var(--f-mono);font-size:.78rem}
+.chip:hover{border-color:var(--accent)}
+
+details.note{border:1px solid var(--line);border-radius:10px;padding:0 13px;background:var(--surface)}
+details.note summary{cursor:pointer;font-weight:600;padding:11px 0;font-family:var(--f-display);font-size:.92rem}
+details.note[open] summary{border-bottom:1px solid var(--line);margin-bottom:11px}
+details.note .inner{padding-bottom:13px;display:flex;flex-direction:column;gap:9px;font-size:.9rem}
+
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:.8rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sq{width:13px;height:13px;border-radius:3px;display:inline-block}
+
+footer{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:4px}
+.theme-btn{position:fixed;top:env(safe-area-inset-top,0px);right:max(10px,env(safe-area-inset-right,0px));margin-top:10px;z-index:20;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;font-size:.8rem;font-weight:600}
+</style>
+
+<button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar tema">Tema</button>
+
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <span class="badge">Programación IV · SIS-0124 · Calidad y seguridad</span>
+      <h1 style="margin-top:8px">Laboratorio de Login Seguro</h1>
+      <p class="lead">Arma tu portal paso a paso, estréname el formulario de acceso y observa cómo viaja cada dato que escribes hasta la base de datos. Todo ocurre dentro de esta página: no hay servidor, ni base de datos real, ni sitio en internet. Es un laboratorio cerrado para practicar sin romper nada ajeno.</p>
+    </div>
+    <div class="stars" id="starbox" title="Estrellas ganadas"><i id="starIcons">☆☆☆☆☆</i> <span id="starNum">0</span> / 5</div>
+  </header>
+
+  <!-- ===== ASISTENTE ===== -->
+  <section class="panel" aria-label="Asistente de creación del portal">
+    <div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h2>1 · Crea tu portal</h2>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="wiz-body" id="wizBody"></div>
+    <div class="navrow">
+      <button class="btn sm" id="back" type="button">← Atrás</button>
+      <span class="muted small" id="wizHint"></span>
+      <button class="btn pri" id="next" type="button">Siguiente →</button>
+    </div>
+  </section>
+
+  <!-- ===== PORTAL + RECORRIDO ===== -->
+  <div class="cols">
+
+    <!-- Portal -->
+    <div class="stack">
+      <section class="panel" aria-label="Tu portal">
+        <h2>2 · Tu portal</h2>
+        <div class="browser">
+          <div class="chrome">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="addr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5a7d5f" stroke-width="2.4"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span id="addrText">https://mi-portal.local/login</span></div>
+          </div>
+          <div class="site" id="siteRender"></div>
+        </div>
+        <p class="small muted">Este navegador es una ilustración dibujada dentro de la página; la barra de direcciones no lleva a ningún sitio. El formulario sí funciona: lo que escribes alimenta el recorrido de la derecha.</p>
+      </section>
+
+      <section class="panel" aria-label="Pruebas sugeridas">
+        <h2>3 · Prueba de seguridad</h2>
+        <p class="small">Escribe en el usuario del formulario (o toca un ejemplo) y pulsa <b>Ingresar</b>. Prueba primero una credencial normal y después una entrada maliciosa. Credencial válida sembrada: <span class="mono">admin</span> / <span class="mono">Upds2026</span>.</p>
+        <div class="chips" id="chips"></div>
+        <details class="note">
+          <summary>¿Qué es una inyección SQL, en una frase?</summary>
+          <div class="inner">
+            <p>Es cuando el texto que escribe el usuario deja de tratarse como <em>dato</em> y pasa a leerse como parte de la <em>instrucción</em> SQL. Así, un atacante que escribe comillas y palabras clave puede reescribir la consulta que el programa pensaba ejecutar. Lo verás ocurrir, paso a paso, en el recorrido de la derecha.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <!-- Recorrido -->
+    <section class="panel" aria-label="Recorrido del dato hasta la base de datos">
+      <div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2>4 · Cómo viaja el dato</h2>
+        <div class="mode" role="tablist" aria-label="Modo del servidor">
+          <button role="tab" id="mvul" aria-selected="true" type="button">Código vulnerable</button>
+          <button role="tab" id="msafe" aria-selected="false" type="button">Código seguro</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="sq" style="background:var(--code-hi)"></i> dato del usuario</span>
+        <span><i class="sq" style="background:#ff9a90"></i> tratado como instrucción</span>
+      </div>
+      <div class="pipe" id="pipe"></div>
+    </section>
+
+  </div>
+
+  <footer>
+    <span>Laboratorio educativo para la unidad de calidad y seguridad de software. Úsalo solo sobre este simulador o sobre sistemas propios con autorización. Probar inyecciones en sitios de terceros sin permiso es ilegal.</span>
+    <span>UPDS · Ingeniería de Sistemas · Programación IV.</span>
+  </footer>
+</div>
+
+<script>
+"use strict";
+(function(){
+  /* ---------- tema ---------- */
+  var root=document.documentElement, tb=document.getElementById('themeBtn');
+  tb.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    var dark=cur?cur==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    root.setAttribute('data-theme',dark?'light':'dark');
+  });
+
+  /* ---------- estado del portal ---------- */
+  var cfg={ tipo:null, nombre:'Mi Portal', color:'#1f4fd1', proteger:false, valida:false };
+  var COLORS=[['#1f4fd1','Azul'],['#0a7d55','Verde'],['#b0241c','Rojo'],['#7a3df0','Violeta'],['#0b1430','Noche'],['#c2410c','Naranja']];
+  var TIPOS=[
+    ['tienda','Tienda','Catálogo y carrito'],
+    ['blog','Blog','Artículos y comentarios'],
+    ['intranet','Intranet','Portal interno del equipo'],
+    ['reservas','Reservas','Citas y agenda']
+  ];
+
+  /* ---------- asistente ---------- */
+  var STEP_TITLES=['Tipo','Marca','Seguridad','Listo'];
+  var step=0;
+  var stepsEl=document.getElementById('steps'), bodyEl=document.getElementById('wizBody'),
+      backB=document.getElementById('back'), nextB=document.getElementById('next'), wizHint=document.getElementById('wizHint');
+
+  function drawSteps(){
+    stepsEl.innerHTML='';
+    STEP_TITLES.forEach(function(t,i){
+      var li=document.createElement('li');
+      li.className=(i===step?'on':(i<step?'done':''));
+      li.innerHTML='<b>'+(i<step?'✓':(i+1))+'</b>'+t;
+      stepsEl.appendChild(li);
+    });
+  }
+  function opt(val,title,desc,sel,on){
+    var b=document.createElement('button'); b.type='button'; b.className='opt'; b.setAttribute('aria-pressed',sel?'true':'false');
+    b.innerHTML='<strong>'+title+'</strong><span>'+desc+'</span>';
+    b.addEventListener('click',on); return b;
+  }
+  function drawWizard(){
+    drawSteps(); bodyEl.innerHTML=''; backB.disabled=(step===0);
+    if(step===0){
+      var h=document.createElement('p'); h.innerHTML='<b>¿Qué portal vas a construir?</b> Elige el tipo de sitio. El formulario de acceso será el mismo; cambia la fachada.';
+      bodyEl.appendChild(h);
+      var g=document.createElement('div'); g.className='opts';
+      TIPOS.forEach(function(t){ g.appendChild(opt(t[0],t[1],t[2],cfg.tipo===t[0],function(){cfg.tipo=t[0];drawWizard();render();})); });
+      bodyEl.appendChild(g);
+      wizHint.textContent=cfg.tipo?'':'Selecciona un tipo para continuar.';
+      nextB.disabled=!cfg.tipo;
+    } else if(step===1){
+      var p=document.createElement('p'); p.innerHTML='<b>Ponle nombre y color a tu portal.</b>';
+      bodyEl.appendChild(p);
+      var f=document.createElement('div'); f.className='field';
+      f.innerHTML='<label for="pn">Nombre del portal</label>';
+      var inp=document.createElement('input'); inp.type='text'; inp.id='pn'; inp.maxLength=28; inp.value=cfg.nombre;
+      inp.addEventListener('input',function(){cfg.nombre=inp.value||'Mi Portal';render();});
+      f.appendChild(inp); bodyEl.appendChild(f);
+      var lbl=document.createElement('div'); lbl.className='field'; lbl.innerHTML='<label>Color de marca</label>';
+      var sw=document.createElement('div'); sw.className='sw';
+      COLORS.forEach(function(c){
+        var b=document.createElement('button'); b.type='button'; b.style.background=c[0]; b.title=c[1];
+        b.setAttribute('aria-pressed',cfg.color===c[0]?'true':'false');
+        b.setAttribute('aria-label','Color '+c[1]);
+        b.addEventListener('click',function(){cfg.color=c[0];drawWizard();render();});
+        sw.appendChild(b);
+      });
+      lbl.appendChild(sw); bodyEl.appendChild(lbl);
+      wizHint.textContent=''; nextB.disabled=false;
+    } else if(step===2){
+      var q=document.createElement('p'); q.innerHTML='<b>¿Cómo se comportará el servidor al iniciar sesión?</b> Esto decide si tu portal es vulnerable. Puedes cambiarlo luego con el conmutador del recorrido.';
+      bodyEl.appendChild(q);
+      var ch=document.createElement('div'); ch.className='checks';
+      ch.innerHTML=
+        '<label><input type="checkbox" id="c1"'+(cfg.proteger?' checked':'')+'> <span><b>Usar consultas parametrizadas</b> — el dato viaja aparte de la instrucción SQL. Es la defensa principal contra inyección.</span></label>'+
+        '<label><input type="checkbox" id="c2"'+(cfg.valida?' checked':'')+'> <span><b>Validar la entrada</b> — rechazar caracteres extraños y limitar el largo antes de consultar.</span></label>';
+      bodyEl.appendChild(ch);
+      ch.querySelector('#c1').addEventListener('change',function(e){cfg.proteger=e.target.checked;});
+      ch.querySelector('#c2').addEventListener('change',function(e){cfg.valida=e.target.checked;});
+      wizHint.textContent=''; nextB.disabled=false;
+    } else {
+      var r=document.createElement('div'); r.style.display='flex'; r.style.flexDirection='column'; r.style.gap='8px';
+      var tipoN=(TIPOS.filter(function(t){return t[0]===cfg.tipo;})[0]||['','—'])[1];
+      r.innerHTML='<p><b>¡Portal listo!</b> Se ve en el recuadro «Tu portal».</p>'+
+        '<ul style="margin:0;padding-left:20px;line-height:1.7">'+
+        '<li>Tipo: <b>'+tipoN+'</b></li>'+
+        '<li>Nombre: <b>'+esc(cfg.nombre)+'</b></li>'+
+        '<li>Servidor: <b>'+(cfg.proteger?'consultas parametrizadas':'concatena el texto en la consulta (vulnerable)')+'</b>'+(cfg.valida?' + valida la entrada':'')+'</li>'+
+        '</ul>'+
+        '<p class="small muted">Ahora ve al paso 3 y prueba el formulario. Si elegiste el modo vulnerable, intenta una inyección y mira el recorrido.</p>';
+      bodyEl.appendChild(r);
+      wizHint.textContent=''; nextB.disabled=true;
+    }
+    nextB.textContent = step>=3 ? 'Terminado' : 'Siguiente →';
+    // sincroniza el conmutador del recorrido con lo elegido
+    setMode(cfg.proteger?false:true,true);
+  }
+  backB.addEventListener('click',function(){ if(step>0){step--;drawWizard();} });
+  nextB.addEventListener('click',function(){ if(step<3){step++;drawWizard();} });
+
+  /* ---------- portal (navegador simulado) ---------- */
+  var site=document.getElementById('siteRender'), addr=document.getElementById('addrText');
+  var curUser='', curPass='';
+  function render(){
+    var slug=(cfg.nombre||'portal').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'portal';
+    addr.textContent='https://'+slug+'.local/login';
+    var inicial=(cfg.nombre||'M').trim().charAt(0).toUpperCase()||'M';
+    site.innerHTML=
+      '<div class="site-top"><div class="logo" style="background:'+cfg.color+'">'+inicial+'</div>'+
+        '<div><h3>'+esc(cfg.nombre)+'</h3><div class="tag">'+tagFor(cfg.tipo)+'</div></div></div>'+
+      '<form class="loginbox" id="lform" autocomplete="off">'+
+        '<h4>Iniciar sesión</h4>'+
+        '<div class="lf"><label for="u">Usuario</label><input type="text" id="u" placeholder="tu usuario" value="'+esc(curUser)+'"></div>'+
+        '<div class="lf"><label for="p">Contraseña</label><input type="text" id="p" placeholder="tu contraseña" value="'+esc(curPass)+'"></div>'+
+        '<button class="go" type="submit" style="background:'+cfg.color+'">Ingresar</button>'+
+        '<div class="hint">Credencial válida sembrada: admin / Upds2026</div>'+
+        '<div class="sitemsg" id="smsg" role="status"></div>'+
+      '</form>';
+    var f=document.getElementById('lform');
+    f.querySelector('#u').addEventListener('input',function(e){curUser=e.target.value;});
+    f.querySelector('#p').addEventListener('input',function(e){curPass=e.target.value;});
+    f.addEventListener('submit',function(e){e.preventDefault();attempt();});
+  }
+  function tagFor(t){return ({tienda:'Catálogo y carrito de compras',blog:'Artículos y comentarios',intranet:'Portal interno del equipo',reservas:'Citas y agenda'})[t]||'Portal web';}
+
+  /* ---------- ejemplos (chips) ---------- */
+  var CHIPS=[
+    ['admin','Usuario normal'],
+    ["' OR '1'='1",'Tautología'],
+    ["' OR '1'='1' -- ",'Comentar el resto'],
+    ["admin' -- ",'Entrar como admin'],
+    ["' UNION SELECT usuario,clave,rol FROM usuarios -- ",'Volcar la tabla']
+  ];
+  var chipsEl=document.getElementById('chips');
+  CHIPS.forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=c[0]||'(vacío)'; b.title=c[1];
+    b.addEventListener('click',function(){ curUser=c[0]; curPass=(c[0]==='admin'?'Upds2026':'x'); render(); attempt(); });
+    chipsEl.appendChild(b);
+  });
+
+  /* ---------- modo servidor ---------- */
+  var vulnerable=true;
+  var mvul=document.getElementById('mvul'), msafe=document.getElementById('msafe');
+  function setMode(vuln,silent){
+    vulnerable=vuln;
+    mvul.setAttribute('aria-selected',vuln?'true':'false');
+    msafe.setAttribute('aria-selected',vuln?'false':'true');
+    if(!silent) drawPipe();
+  }
+  mvul.addEventListener('click',function(){cfg.proteger=false;setMode(true);});
+  msafe.addEventListener('click',function(){cfg.proteger=true;setMode(false);});
+
+  /* ---------- intento de login + recorrido ---------- */
+  var last=null; // {user,pass,blocked,injected,rows,authed,admin,leak}
+  var USERS=[['admin','Upds2026','admin'],['jlopez','1234','ventas'],['msoto','abril','soporte']];
+
+  function analyze(user,pass,vuln,valida){
+    var res={user:user,pass:pass,vuln:vuln,valida:valida,blocked:false,injected:false,rows:[],authed:false,admin:false,leak:false,comment:false};
+    var suspicious=/['";]|--|\bOR\b|\bUNION\b|=/i.test(user)||/['";]|--|\bUNION\b/i.test(pass);
+    if(valida && suspicious){ res.blocked=true; return res; }
+    if(!vuln){
+      // parametrizado: user y pass son solo datos; comparación exacta
+      var m=USERS.filter(function(u){return u[0]===user && u[1]===pass;})[0];
+      if(m){res.authed=true;res.admin=(m[2]==='admin');res.rows=[[m[0],m[2]]];}
+      return res;
+    }
+    // vulnerable: se concatena. Interpretamos algunos patrones clásicos de forma didáctica.
+    res.comment=/--/.test(user);
+    if(/UNION\s+SELECT/i.test(user)){
+      res.injected=true; res.leak=true; res.authed=true; res.admin=true;
+      res.rows=USERS.map(function(u){return [u[0],u[2],u[1]];}); // nombre, rol, clave (fuga)
+      return res;
+    }
+    var tauto=/'\s*OR\s*'?1'?\s*=\s*'?1/i.test(user) || /'\s*OR\s*'[^']*'\s*=\s*'[^']*/i.test(user);
+    if(tauto){
+      res.injected=true; res.authed=true;
+      // devuelve todas; la app toma la primera fila = admin
+      res.rows=USERS.map(function(u){return [u[0],u[2]];}); res.admin=true;
+      return res;
+    }
+    if(res.comment){
+      // admin' --  -> entra como ese usuario sin contraseña
+      var name=user.split("'")[0].trim();
+      var hit=USERS.filter(function(u){return u[0]===name;})[0];
+      if(hit){res.injected=true;res.authed=true;res.admin=(hit[2]==='admin');res.rows=[[hit[0],hit[2]]];return res;}
+    }
+    // sin inyección: comparación normal concatenada
+    var mm=USERS.filter(function(u){return u[0]===user && u[1]===pass;})[0];
+    if(mm){res.authed=true;res.admin=(mm[2]==='admin');res.rows=[[mm[0],mm[2]]];}
+    return res;
+  }
+
+  function attempt(){
+    var user=curUser, pass=curPass;
+    last=analyze(user,pass,vulnerable,cfg.valida);
+    // mensaje en el sitio
+    var smsg=document.getElementById('smsg'); if(smsg){
+      smsg.className='sitemsg show '+(last.blocked?'bad':(last.leak?'win':(last.authed?(last.injected?'win':'ok'):'bad')));
+      if(last.blocked) smsg.textContent='Entrada rechazada: contiene caracteres no permitidos. El servidor validó antes de consultar.';
+      else if(last.leak) smsg.innerHTML='Acceso concedido <b>y datos filtrados</b>. La consulta devolvió toda la tabla de usuarios.';
+      else if(last.authed && last.injected) smsg.innerHTML='Acceso concedido <b>sin credenciales válidas</b> ('+(last.admin?'como admin':'suplantando a un usuario')+'). La consulta fue manipulada.';
+      else if(last.authed) smsg.innerHTML='Bienvenido, '+esc(last.rows[0][0])+' ('+esc(last.rows[0][1])+').';
+      else smsg.textContent='Usuario o contraseña incorrectos.';
+    }
+    awardStars();
+    drawPipe();
+  }
+
+  /* ---------- estrellas ---------- */
+  var earned={normal:false,inject:false,leak:false,blocked:false,safe:false};
+  function awardStars(){
+    if(!last) return;
+    if(last.authed && !last.injected && !last.blocked) earned.normal=true;
+    if(last.injected) earned.inject=true;
+    if(last.leak) earned.leak=true;
+    if(last.blocked) earned.blocked=true;
+    if(!last.vuln && !last.authed && /['";]|--|OR|UNION/i.test(last.user)) earned.safe=true; // intentó inyectar en modo seguro y falló
+    if(!last.vuln && last.authed && !last.injected) earned.safe=earned.safe; // no cuenta
+    var n=0; for(var k in earned) if(earned[k]) n++;
+    document.getElementById('starNum').textContent=n;
+    document.getElementById('starIcons').textContent='★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);
+    document.getElementById('starbox').title=
+      'Logros: '+
+      (earned.normal?'login normal ✓  ':'')+
+      (earned.inject?'inyección lograda ✓  ':'')+
+      (earned.leak?'tabla filtrada ✓  ':'')+
+      (earned.blocked?'validación bloqueó ✓  ':'')+
+      (earned.safe?'inyección frenada en modo seguro ✓':'');
+  }
+
+  /* ---------- dibujar recorrido ---------- */
+  var pipe=document.getElementById('pipe');
+  function stn(n,lit,title,what,bodyHTML){
+    return '<div class="stn'+(lit?' lit':'')+'"><div class="rail"><div class="num">'+n+'</div><div class="line"></div></div>'+
+      '<div class="body"><h3>'+title+'</h3><div class="what">'+what+'</div>'+(bodyHTML||'')+'</div></div>';
+  }
+  function drawPipe(){
+    var u=last?last.user:'', p=last?last.pass:'', vuln=vulnerable, valida=cfg.valida, has=!!last;
+    var uShown=u||'(vacío)';
+    var html='';
+
+    // 1 formulario
+    html+=stn(1,has,'Formulario del navegador',
+      'El usuario escribe y envía. Para el navegador esto es solo texto.',
+      '<pre class="code">usuario = <span class="hi">'+escCode(uShown)+'</span>\ncontraseña = <span class="hi">'+escCode(p||'(vacío)')+'</span></pre>');
+
+    // 2 viaje HTTP
+    html+=stn(2,has,'Viaje al servidor (HTTP)',
+      'El formulario envía los campos al servidor por la red.',
+      '<pre class="code"><span class="kw">POST</span> /login\nusuario=<span class="hi">'+escCode(uShown)+'</span>&clave=<span class="hi">'+escCode(p||'')+'</span></pre>');
+
+    // 3 validación
+    var blocked=has&&last.blocked;
+    html+=stn(3,has,'Validación de entrada',
+      valida?'El servidor revisa la entrada antes de usarla.':'Este servidor NO valida: pasa el texto tal cual.',
+      valida
+        ? '<pre class="code"><span class="kw">if</span> tiene_caracteres_raros(usuario): rechazar()</pre>'+
+          (has?('<div class="verdict '+(blocked?'bad':'ok')+'">'+(blocked?'⛔ Entrada rechazada aquí. No llega a la base de datos.':'✓ Entrada limpia, continúa.')+'</div>'):'')
+        : '<pre class="code dim"># sin validación: el texto sigue de largo</pre>');
+
+    if(!blocked){
+      // 4 armado de la consulta
+      if(vuln){
+        html+=stn(4,has,'El servidor arma la consulta (concatenando)',
+          'El código pega el texto del usuario <b>dentro</b> de la instrucción SQL. Aquí nace la vulnerabilidad.',
+          '<pre class="code"><span class="dim">// PHP / vulnerable</span>\n$sql = <span class="str">"SELECT * FROM usuarios\n          WHERE usuario=\'"</span> . <span class="hi">$usuario</span> . <span class="str">"\'\n          AND clave=\'"</span> . <span class="hi">$clave</span> . <span class="str">"\'"</span>;</pre>');
+
+        // 5 consulta final + resaltado de inyección
+        html+=stn(5,has,'Consulta que recibe la base de datos',
+          has&&last.injected?'El texto cerró la comilla y agregó lógica. Lo <span style="color:var(--bad)">rojo</span> era dato, pero ahora es instrucción.':'El texto del usuario quedó incrustado en la consulta.',
+          has?('<pre class="code">'+finalSQL(last)+'</pre>'):'<pre class="code dim">Envía el formulario para ver la consulta.</pre>');
+      } else {
+        html+=stn(4,has,'El servidor arma la consulta (parametrizada)',
+          'El código deja <b>marcadores</b> (?). El dato del usuario nunca se pega al texto SQL.',
+          '<pre class="code"><span class="dim">// PHP PDO / seguro</span>\n$sql = <span class="str">"SELECT * FROM usuarios\n          WHERE usuario=<span class="hi">?</span> AND clave=<span class="hi">?</span>"</span>;\n$st = $pdo->prepare($sql);\n$st->execute([<span class="hi">$usuario</span>, <span class="hi">$clave</span>]);</pre>');
+
+        html+=stn(5,has,'Lo que recibe la base de datos',
+          'La instrucción y los datos llegan por separado. El motor trata tu texto como un valor, nunca como código.',
+          has?('<pre class="code"><span class="dim">plantilla:</span> SELECT * FROM usuarios WHERE usuario=<span class="hi">?</span> AND clave=<span class="hi">?</span>\n<span class="dim">valor ①:</span> <span class="hi">'+escCode(uShown)+'</span>\n<span class="dim">valor ②:</span> <span class="hi">'+escCode(p||'')+'</span></pre>'):'<pre class="code dim">Envía el formulario para ver el resultado.</pre>');
+      }
+
+      // 6 resultado
+      html+=stn(6,has,'Resultado en la base de datos',
+        has?resultWhat(last):'La base responde qué filas coinciden y la app decide si entras.',
+        has?resultBody(last):'<pre class="code dim">—</pre>');
+    }
+
+    pipe.innerHTML=html;
+  }
+
+  function finalSQL(r){
+    // construye el texto final concatenado con resaltado
+    var u=r.user, p=r.pass;
+    var base1='SELECT * FROM usuarios WHERE usuario=\'';
+    var base2='\' AND clave=\'';
+    var base3='\'';
+    if(r.injected){
+      // mostrar cómo el input rompe la cadena: dato en rojo (ahora instrucción)
+      return '<span class="kw">SELECT</span> * <span class="kw">FROM</span> usuarios <span class="kw">WHERE</span> usuario=<span class="str">\'</span><span class="danger">'+escCode(u)+'</span><span class="str">\'</span>'+
+        (r.comment?' <span class="danger">(el resto quedó comentado)</span>':' <span class="kw">AND</span> clave=<span class="str">\''+escCode(p)+'\'</span>');
+    }
+    return '<span class="kw">SELECT</span> * <span class="kw">FROM</span> usuarios <span class="kw">WHERE</span> usuario=<span class="str">\'</span><span class="hi">'+escCode(u||'')+'</span><span class="str">\'</span> <span class="kw">AND</span> clave=<span class="str">\'</span><span class="hi">'+escCode(p||'')+'</span><span class="str">\'</span>';
+  }
+  function resultWhat(r){
+    if(r.leak) return 'La consulta manipulada devolvió <b>toda la tabla</b>, incluidas las contraseñas. Esto es una fuga de datos.';
+    if(r.injected) return 'La condición siempre es verdadera, así que coincide al menos una fila y la app te deja entrar sin credenciales válidas.';
+    if(r.authed) return 'Coincidió exactamente un usuario con su contraseña. Acceso correcto.';
+    return 'Ninguna fila coincide. Acceso denegado.';
+  }
+  function resultBody(r){
+    var out='';
+    if(r.rows&&r.rows.length){
+      var leak=r.leak;
+      var head=leak?'<tr><th>usuario</th><th>rol</th><th>clave (filtrada)</th></tr>'
+                   :'<tr><th>usuario</th><th>rol</th></tr>';
+      var body=r.rows.map(function(row){
+        return '<tr'+(leak?' class="leak"':'')+'><td class="mono">'+esc(row[0])+'</td><td class="mono">'+esc(row[1])+'</td>'+(leak?'<td class="mono">'+esc(row[2])+'</td>':'')+'</tr>';
+      }).join('');
+      out+='<div class="scrollx"><table class="qt">'+head+body+'</table></div>';
+    }
+    var v = r.authed
+      ? '<div class="verdict '+(r.injected?'bad':'ok')+'"><b>'+(r.injected?(r.leak?'Datos filtrados':'Acceso indebido'):'Acceso correcto')+'.</b> '+
+        (r.injected? (r.leak?'Un atacante ya tiene usuarios y contraseñas.':'Entró sin conocer la contraseña real'+(r.admin?', y además como administrador.':'.'))
+                   : 'Credenciales válidas, entrada tratada como dato.')+'</div>'
+      : '<div class="verdict ok"><b>Acceso denegado.</b> '+(r.vuln?'Esta vez el texto no alteró la consulta.':'La base no encontró coincidencia; tu texto fue solo un valor.')+'</div>';
+    return out+v;
+  }
+
+  /* ---------- utilidades ---------- */
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function escCode(s){return esc(s).replace(/ /g,' ');}
+
+  /* ---------- arranque ---------- */
+  cfg.tipo='intranet'; cfg.nombre='Intranet UPDS'; cfg.color='#1f4fd1';
+  drawWizard(); render(); setMode(true,true);
+  // estado inicial realista: un intento de ejemplo ya resuelto y visible
+  curUser="' OR '1'='1"; curPass='x'; render(); attempt();
+})();
+</script>

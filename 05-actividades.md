@@ -33,7 +33,7 @@ De forma individual, diseñe y construya la interfaz de usuario de un módulo de
 
 **Material de apoyo**
 
-- **Carpeta:** "Material de apoyo - Criterio 1".
+- **Carpeta:** ["Material de apoyo - Criterio 1"](material/Material%20de%20apoyo%20-%20Criterio%201/README.md).
 
 **Eje Transversal**
 
@@ -81,7 +81,8 @@ De forma individual, resuelva los tres casos de implementación publicados en el
 
 **Material de apoyo**
 
-- **Carpeta:** "Material de apoyo - Criterio 2".
+- **Carpeta:** ["Material de apoyo - Criterio 2"](material/Material%20de%20apoyo%20-%20Criterio%202/README.md).
+- **Los tres casos:** [Actividad 02 – Casos de implementación](material/Material%20de%20apoyo%20-%20Criterio%202/Actividad%2002%20-%20Casos%20de%20implementaci%C3%B3n.md).
 
 **Eje Transversal**
 
@@ -130,7 +131,7 @@ En equipos de hasta tres estudiantes, elaboren y ejecuten el plan de calidad del
 
 **Material de apoyo**
 
-- **Carpeta:** "Material de apoyo - Criterio 3".
+- **Carpeta:** ["Material de apoyo - Criterio 3"](material/Material%20de%20apoyo%20-%20Criterio%203/README.md).
 
 **Eje Transversal**
 
@@ -179,7 +180,7 @@ De forma individual, realice un trabajo de investigación breve (4 a 6 páginas)
 
 **Material de apoyo**
 
-- **Carpeta:** "Material de apoyo - Criterio 4".
+- **Carpeta:** ["Material de apoyo - Criterio 4"](material/Material%20de%20apoyo%20-%20Criterio%204/README.md).
 
 **Eje Transversal**
 
@@ -228,7 +229,7 @@ Evaluación práctica individual en el laboratorio LAB05, durante la clase. A pa
 
 **Material de apoyo**
 
-- **Carpeta:** "Material de apoyo - Criterio 1".
+- **Carpeta:** ["Material de apoyo - Criterio 1"](material/Material%20de%20apoyo%20-%20Criterio%201/README.md).
 
 **Eje Transversal**
 
@@ -276,7 +277,7 @@ Evaluación práctica individual en el laboratorio LAB05, durante la clase. El d
 
 **Material de apoyo**
 
-- **Carpeta:** "Material de apoyo - Criterio 2".
+- **Carpeta:** ["Material de apoyo - Criterio 2"](material/Material%20de%20apoyo%20-%20Criterio%202/README.md).
 
 **Eje Transversal**
 
@@ -324,7 +325,7 @@ En equipos de hasta tres estudiantes, entreguen y defiendan el proyecto formativ
 
 **Material de apoyo**
 
-- **Carpeta:** "Proyecto Formativo".
+- **Carpeta:** ["Proyecto Formativo"](material/Proyecto%20Formativo/README.md).
 
 **Eje Transversal**
 

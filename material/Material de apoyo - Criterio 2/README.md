@@ -11,6 +11,7 @@ Sirve para la [Actividad 02](../../05-actividades.md#2-actividad-02) y la
 | Material | Para qué sirve |
 |---|---|
 | [**Actividad 02 – Casos de implementación**](Actividad%2002%20-%20Casos%20de%20implementaci%C3%B3n.md) | **Los tres casos que hay que resolver en la Actividad 02.** |
+| [Hoja de trabajo – Casos de implementación (PDF)](Hoja%20de%20trabajo%20-%20Casos%20de%20implementaci%C3%B3n.pdf) | Los tres casos listos para imprimir (6 páginas, una hoja por caso a doble cara) y resolver en papel. |
 | [Presentación Unidad 3 – Patrones de diseño](../Presentaciones/Unidad%203%20-%20Patrones%20de%20dise%C3%B1o.pdf) | Teoría completa; la tabla "Identificación del problema" relaciona síntomas con patrones. |
 | [Clase 7 – Patrones creacionales](../Clases/Clase%207.pptx) | Singleton, Factory Method, Builder. |
 | [Clase 8 – Patrones estructurales](../Clases/Clase%208.pptx) | Adapter, Facade, Decorator y Proxy. |

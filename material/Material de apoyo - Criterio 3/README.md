@@ -14,6 +14,7 @@ Sirve para la [Actividad 03](../../05-actividades.md#3-actividad-03) y el
 | [Clase 11 – Calidad de sistemas y normas ISO](../Clases/Clase%2011.pptx) | Concepto de calidad y modelos de calidad (McCall, Boehm, FURPS, ISO). |
 | [Clase 12 – Calidad en el ciclo de desarrollo](../Clases/Clase%2012.pptx) | La calidad en cada etapa del ciclo; técnicas, tipos y niveles de prueba. |
 | [Guía 6 – Pruebas unitarias automatizadas con xUnit](../guias/Gu%C3%ADa%206%20-%20Pruebas%20unitarias%20automatizadas%20con%20xUnit.pdf) | Cómo escribir y ejecutar las pruebas automatizadas. |
+| [Práctica: pruebas unitarias paso a paso](Pr%C3%A1ctica%20-%20Pruebas%20unitarias%20paso%20a%20paso.md) | La Guía 6 explicada con más detalle: qué es una prueba unitaria, cada paso con lo que debe verse en pantalla, errores frecuentes y cómo llevarlo al proyecto. |
 | [Guía 7 – Prueba de seguridad contra inyección SQL](../guias/Gu%C3%ADa%207%20-%20Prueba%20de%20seguridad%20contra%20inyecci%C3%B3n%20SQL.pdf) | Ejemplo de prueba del atributo seguridad. |
 | [Simulador de login seguro](../simulador/index.html) | Práctica de la Guía 7 (descargue el archivo y ábralo en el navegador). |
 | [Plantillas del plan de calidad](Plantillas%20del%20plan%20de%20calidad.md) | Tablas listas para llenar en la Actividad 03. |

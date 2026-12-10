@@ -31,7 +31,7 @@ Sistemas, Universidad Privada Domingo Savio, sede Santa Cruz.
 |---|---|
 | Actividad 01 y Valoración 01 | [Criterio 1 – Interfaz de usuario](material/Material%20de%20apoyo%20-%20Criterio%201/README.md) |
 | Actividad 02 y Valoración 02 | [Criterio 2 – Patrones de diseño](material/Material%20de%20apoyo%20-%20Criterio%202/README.md), con [los tres casos de la Actividad 02](material/Material%20de%20apoyo%20-%20Criterio%202/Actividad%2002%20-%20Casos%20de%20implementaci%C3%B3n.md) |
-| Actividad 03 | [Criterio 3 – Calidad de sistemas](material/Material%20de%20apoyo%20-%20Criterio%203/README.md), con [plantillas del plan de calidad](material/Material%20de%20apoyo%20-%20Criterio%203/Plantillas%20del%20plan%20de%20calidad.md) |
+| Actividad 03 | [Criterio 3 – Calidad de sistemas](material/Material%20de%20apoyo%20-%20Criterio%203/README.md), con [plantillas del plan de calidad](material/Material%20de%20apoyo%20-%20Criterio%203/Plantillas%20del%20plan%20de%20calidad.md) y la [práctica de pruebas unitarias paso a paso](material/Material%20de%20apoyo%20-%20Criterio%203/Pr%C3%A1ctica%20-%20Pruebas%20unitarias%20paso%20a%20paso.md) |
 | Actividad 04 | [Criterio 4 – Investigación](material/Material%20de%20apoyo%20-%20Criterio%204/README.md) |
 | Entregable final | [Proyecto Formativo](material/Proyecto%20Formativo/README.md) |
 

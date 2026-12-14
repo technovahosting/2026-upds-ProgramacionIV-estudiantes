@@ -24,6 +24,8 @@ Sistemas, Universidad Privada Domingo Savio, sede Santa Cruz.
    - [Guías prácticas](material/guias/) (1 a 7)
    - [Simulador de login seguro](material/simulador/index.html)
    - Prácticas y apuntes en Word, en la raíz de `material/`
+   - [Práctica 03 – Análisis de una base de datos heredada](material/Pr%C3%A1ctica%2003%20-%20An%C3%A1lisis%20de%20una%20base%20de%20datos/README.md):
+     seis casos de estudio para trabajar en equipo (clase del 14 de diciembre)
 
 ## Material de apoyo por actividad
 

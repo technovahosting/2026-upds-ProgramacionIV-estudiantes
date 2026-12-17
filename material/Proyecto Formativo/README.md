@@ -15,12 +15,12 @@ resuelve la necesidad de una organización del medio, entregado y defendido en e
 
 ## Lista de comprobación del entregable
 
-- [ ] Sistema completo y funcionando, con su código en un repositorio (6 puntos).
-- [ ] Evidencia de calidad: pruebas ejecutadas, defectos corregidos y atributos cumplidos (6 puntos).
-- [ ] Controles de calidad aplicados en cada etapa del desarrollo (3 puntos).
-- [ ] Demostración en vivo ensayada; cada integrante puede explicar y modificar cualquier parte (3 puntos).
+- [ ] Sistema completo y funcionando, con su código en un repositorio (1 punto).
+- [ ] Evidencia de calidad: pruebas ejecutadas, defectos corregidos y atributos cumplidos (2 puntos).
+- [ ] Controles de calidad aplicados en cada etapa del desarrollo (1 punto).
+- [ ] Demostración en vivo ensayada; cada integrante puede explicar y modificar cualquier parte.
 - [ ] Informe en PDF con formato APA 7: introducción, objetivos, diseño, desarrollo, conclusiones y anexos
-      (2 puntos).
+      (defensa, demostración e informe: 1 punto).
 
 ## Para la defensa (22 y 23 de diciembre)
 

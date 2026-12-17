@@ -85,11 +85,13 @@ Semana 4 (21 al 23 de diciembre)
 
 El proyecto se valora a lo largo del módulo con los criterios de verificación de la asignatura:
 
-Criterio 1 – Interfaces de usuario (20 %): interfaz acorde a la naturaleza del sistema y a lo solicitado por el cliente, según estándares de usabilidad y amigabilidad.
+Criterio 1 – Frameworks (20 %): software de aplicación con acceso a datos, construido con un framework orientado a multiplataforma.
 
-Criterio 2 – Patrones de diseño (30 %): patrones empleados para resolver casos especiales de implementación de código.
+Criterio 2 – Interfaces de usuario (30 %): interfaz acorde a la naturaleza del sistema y a lo solicitado por el cliente, según estándares de usabilidad y amigabilidad.
 
-Criterio 3 – Calidad de sistemas (40 %): principios de calidad aplicados en el ciclo de desarrollo. El Entregable final vale 20 puntos de este criterio.
+Criterio 3 – Patrones de diseño (40 %): patrones empleados para resolver casos especiales de implementación de código.
+
+Criterio 4 – Calidad de sistemas (10 %): principios de calidad aplicados en el ciclo de desarrollo. El Entregable final vale 5 puntos de este criterio.
 
 En todos los criterios se considera la defensa individual: cada estudiante es valorado por lo que puede explicar y demostrar de su proyecto.
 

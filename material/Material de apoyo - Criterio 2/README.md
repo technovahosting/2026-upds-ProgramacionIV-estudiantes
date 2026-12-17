@@ -1,6 +1,6 @@
 # Material de apoyo – Criterio 2
 
-**Criterio 2 (30 %):** emplea patrones de diseño en la solución de casos especiales de implementación de
+**Criterio de patrones de diseño (40 % de la nota):** emplea patrones de diseño en la solución de casos especiales de implementación de
 código.
 
 Sirve para la [Actividad 02](../../05-actividades.md#2-actividad-02) y la

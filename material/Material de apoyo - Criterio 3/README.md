@@ -1,6 +1,6 @@
 # Material de apoyo – Criterio 3
 
-**Criterio 3 (40 %):** comprende conceptos de calidad de sistemas en los ciclos de desarrollo de software,
+**Criterio de calidad de sistemas (10 % de la nota):** comprende conceptos de calidad de sistemas en los ciclos de desarrollo de software,
 en relación a principios de calidad en sistemas.
 
 Sirve para la [Actividad 03](../../05-actividades.md#3-actividad-03) y el
@@ -22,9 +22,9 @@ Sirve para la [Actividad 03](../../05-actividades.md#3-actividad-03) y el
 
 ## Lista de comprobación de la Actividad 03
 
-- [ ] Atributos de calidad definidos, cada uno con su forma de medirlo y su meta (5 puntos).
-- [ ] Al menos diez casos de prueba que cubren las funciones principales (5 puntos).
-- [ ] Al menos cinco pruebas automatizadas, con la captura de su ejecución (5 puntos).
-- [ ] Registro de defectos: qué se encontró, cómo se corrigió y el resultado de volver a probar (3 puntos).
+- [ ] Atributos de calidad definidos, cada uno con su forma de medirlo y su meta (1 punto).
+- [ ] Al menos diez casos de prueba que cubren las funciones principales (1 punto).
+- [ ] Al menos cinco pruebas automatizadas, con la captura de su ejecución (1 punto).
+- [ ] Registro de defectos: qué se encontró, cómo se corrigió y el resultado de volver a probar (1 punto).
 - [ ] Tabla de controles de calidad por etapa del ciclo de desarrollo.
-- [ ] Informe en PDF con formato APA 7 y los nombres de los integrantes (2 puntos).
+- [ ] Informe en PDF con formato APA 7 y los nombres de los integrantes (1 punto).

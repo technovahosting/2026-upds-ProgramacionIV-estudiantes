@@ -1,22 +1,25 @@
 # 5. Actividades, valoraciones y entregable final
 
-Cuatro actividades, dos valoraciones y un entregable final. Los puntos cierran con el peso de cada criterio.
+Cuatro actividades, dos valoraciones y un entregable final. Los puntos
+cierran con el peso de cada criterio.
 
-| # | Actividad | Modalidad | Criterio | Puntos | Entrega |
+| # | Actividad | Modalidad | Criterio de la plataforma | Puntos | Entrega |
 |---|---|---|---|---|---|
-| 1 | Actividad 01 | Individual | 1 | 10 | Mié 2 dic 2026 |
-| 2 | Actividad 02 | Individual | 2 | 10 | Lun 7 dic 2026 |
-| 3 | Actividad 03 | Grupal | 3 | 20 | Lun 14 dic 2026 |
-| 4 | Actividad 04 | Individual | 4 | 10 | Mié 16 dic 2026 |
-| 5 | Valoración 01 | Individual | 1 | 10 | Mié 9 dic 2026 |
-| 6 | Valoración 02 | Individual | 2 | 20 | Vie 18 dic 2026 |
-| 7 | Entregable final | Grupal | 3 | 20 | Mar 22 dic 2026 |
+| 1 | Actividad 01 | Individual | 2. Interfaces de usuario | 15 | Mié 2 dic 2026 |
+| 2 | Actividad 02 | Individual | 3. Patrones de diseño | 10 | Lun 7 dic 2026 |
+| 3 | Actividad 03 | Grupal | 4. Calidad de sistemas | 5 | Lun 14 dic 2026 |
+| 4 | Actividad 04 | Individual | 1. Frameworks | 20 | Mié 16 dic 2026 |
+| 5 | Valoración 01 | Individual | 2. Interfaces de usuario | 15 | Jue 17 dic 2026 |
+| 6 | Valoración 02 | Individual | 3. Patrones de diseño | 30 | Vie 18 dic 2026 |
+| 7 | Entregable final | Grupal | 4. Calidad de sistemas | 5 | Mar 22 dic 2026 |
 
-Totales por criterio: 1 = 20, 2 = 30, 3 = 40, 4 = 10.
+Totales por criterio: 1 Frameworks = 20, 2 Interfaces de usuario = 30, 3 Patrones de diseño = 40,
+4 Calidad de sistemas = 10. El número de criterio que aparece en el título de cada tarea es el que tiene la tarea
+en la plataforma.
 
 ## 1. Actividad 01
 
-_Actividad 01 (individual) 10 puntos asignados al criterio de verificación 1_
+_Actividad 01 (individual) 15 puntos asignados al criterio de verificación 1_
 
 **Consigna**
 
@@ -29,7 +32,7 @@ De forma individual, diseñe y construya la interfaz de usuario de un módulo de
 
 **Puntaje y criterio de verificación**
 
-10 puntos, asignados al criterio 1: "Desarrolla interfaces de usuario, acordes a la naturaleza del sistema y solicitudes del cliente según estándares de usabilidad y amigabilidad".
+15 puntos, asignados al criterio: "Desarrolla interfaces de usuario, acordes a la naturaleza del sistema y solicitudes del cliente según estándares de usabilidad y amigabilidad".
 
 **Material de apoyo**
 
@@ -45,10 +48,10 @@ TIC.
 
 **Rúbrica**
 
-- Prototipo de las tres pantallas (3 puntos).
-- Pantallas implementadas y adaptables (4 puntos).
-- Justificación de las decisiones de usabilidad (2 puntos).
-- Informe en formato APA 7 (1 punto).
+- Prototipo de las tres pantallas (4 puntos).
+- Pantallas implementadas y adaptables (6 puntos).
+- Justificación de las decisiones de usabilidad (3 puntos).
+- Informe en formato APA 7 (2 puntos).
 
 **Formato de entrega**
 
@@ -77,12 +80,11 @@ De forma individual, resuelva los tres casos de implementación publicados en el
 
 **Puntaje y criterio de verificación**
 
-10 puntos, asignados al criterio 2: "Emplea patrones de diseño, en la solución de casos especiales de implementación de código a través de patrones de diseño".
+10 puntos, asignados al criterio: "Emplea patrones de diseño, en la solución de casos especiales de implementación de código a través de patrones de diseño".
 
 **Material de apoyo**
 
 - **Carpeta:** ["Material de apoyo - Criterio 2"](material/Material%20de%20apoyo%20-%20Criterio%202/README.md).
-- **Los tres casos:** [Actividad 02 – Casos de implementación](material/Material%20de%20apoyo%20-%20Criterio%202/Actividad%2002%20-%20Casos%20de%20implementaci%C3%B3n.md).
 
 **Eje Transversal**
 
@@ -113,7 +115,7 @@ Lunes 7 de diciembre de 2026, hasta las 23:59.
 
 ## 3. Actividad 03
 
-_Actividad 03 (grupal) 20 puntos asignados al criterio de verificación 3_
+_Actividad 03 (grupal) 5 puntos asignados al criterio de verificación 3_
 
 **Consigna**
 
@@ -127,7 +129,7 @@ En equipos de hasta tres estudiantes, elaboren y ejecuten el plan de calidad del
 
 **Puntaje y criterio de verificación**
 
-20 puntos, asignados al criterio 3: "Comprende conceptos de calidad de sistemas, en los ciclos de desarrollo de software en relación a principios de calidad en sistemas".
+5 puntos, asignados al criterio: "Comprende conceptos de calidad de sistemas, en los ciclos de desarrollo de software en relación a principios de calidad en sistemas".
 
 **Material de apoyo**
 
@@ -143,11 +145,11 @@ En equipos de hasta tres estudiantes, elaboren y ejecuten el plan de calidad del
 
 **Rúbrica**
 
-- Atributos de calidad y forma de medirlos (5 puntos).
-- Casos de prueba diseñados (5 puntos).
-- Pruebas automatizadas ejecutadas (5 puntos).
-- Registro de defectos y correcciones (3 puntos).
-- Informe en formato APA 7 (2 puntos).
+- Atributos de calidad y forma de medirlos (1 punto).
+- Casos de prueba diseñados (1 punto).
+- Pruebas automatizadas ejecutadas (1 punto).
+- Registro de defectos y correcciones (1 punto).
+- Informe en formato APA 7 (1 punto).
 
 **Formato de entrega**
 
@@ -163,7 +165,7 @@ Lunes 14 de diciembre de 2026, hasta las 23:59.
 
 ## 4. Actividad 04
 
-_Actividad 04 (individual) 10 puntos asignados al criterio de verificación 4_
+_Actividad 04 (individual) 20 puntos asignados al criterio de verificación 4_
 
 **Consigna**
 
@@ -176,7 +178,7 @@ De forma individual, realice un trabajo de investigación breve (4 a 6 páginas)
 
 **Puntaje y criterio de verificación**
 
-10 puntos, asignados al criterio 4.
+20 puntos, asignados al criterio: "Elabora software de aplicación para computadoras de escritorio y web, con acceso a datos utilizando frameworks orientados a multiplataforma".
 
 **Material de apoyo**
 
@@ -192,11 +194,11 @@ Investigación.
 
 **Rúbrica**
 
-- Introducción y pregunta de investigación (2 puntos).
-- Método: fuentes y consulta realizada (2 puntos).
-- Resultados presentados con claridad (3 puntos).
-- Discusión y conclusiones propias (2 puntos).
-- Citas y referencias en formato APA 7 (1 punto).
+- Introducción y pregunta de investigación (4 puntos).
+- Método: fuentes y consulta realizada (4 puntos).
+- Resultados presentados con claridad (6 puntos).
+- Discusión y conclusiones propias (4 puntos).
+- Citas y referencias en formato APA 7 (2 puntos).
 
 **Formato de entrega**
 
@@ -212,24 +214,27 @@ Sí: trabajo de investigación en formato IMRyD.
 
 ## 5. Valoración 01
 
-_Valoración 01 (individual) 10 puntos asignados al criterio de verificación 1_
+_Valoración 01 (individual) 15 puntos asignados al criterio de verificación 1_
 
 **Consigna**
 
-Evaluación práctica individual en el laboratorio LAB05, durante la clase. A partir de la solicitud de un cliente que el docente entregará al inicio:
+Evaluación práctica individual en el laboratorio LAB05, durante la clase. A partir de la solicitud de un cliente que el docente entregará impresa al inicio:
 
 1. Construya la interfaz solicitada (un formulario y un listado) de forma funcional.
-2. Aplique validaciones y mensajes claros para el usuario.
+2. Aplique las validaciones indicadas en la hoja, con mensajes claros para el usuario.
 3. Asegure que la interfaz se adapte a celular y computadora.
-4. Explique al docente las decisiones de usabilidad que tomó.
+4. Publique su proyecto en un repositorio público de GitHub.
+5. Explique al docente las decisiones de usabilidad que tomó.
 
 **Puntaje y criterio de verificación**
 
-10 puntos, asignados al criterio 1: "Desarrolla interfaces de usuario, acordes a la naturaleza del sistema y solicitudes del cliente según estándares de usabilidad y amigabilidad".
+15 puntos, asignados al criterio: "Desarrolla interfaces de usuario, acordes a la naturaleza del sistema y solicitudes del cliente según estándares de usabilidad y amigabilidad".
 
 **Material de apoyo**
 
 - **Carpeta:** ["Material de apoyo - Criterio 1"](material/Material%20de%20apoyo%20-%20Criterio%201/README.md).
+
+Documento adjunto en esta tarea: "Ejemplo de entrega - Valoración 01", que muestra la forma del documento que debe entregar, con un caso distinto.
 
 **Eje Transversal**
 
@@ -241,18 +246,23 @@ TIC.
 
 **Rúbrica**
 
-- La interfaz cumple lo que pidió el cliente (4 puntos).
-- Validaciones y mensajes al usuario (3 puntos).
-- Diseño adaptable (2 puntos).
-- Explicación oral de sus decisiones (1 punto).
+- La interfaz cumple lo que pidió el cliente: formulario y listado funcionando (6 puntos).
+- Validaciones y mensajes al usuario (4 puntos).
+- Diseño adaptable a celular y computadora (3 puntos).
+- Explicación oral de sus decisiones (2 puntos).
 
 **Formato de entrega**
 
-Un archivo PDF en formato APA 7, nombrado nombre.apellido.pdf, con capturas de la interfaz y el código, subido al terminar la evaluación.
+Dos cosas, en esta misma tarea:
+
+1. El enlace a su repositorio público de GitHub con el proyecto, pegado en el texto de la entrega.
+2. Un archivo PDF adjunto, en formato APA 7, nombrado nombre.apellido.pdf, con las capturas de la interfaz (formulario vacío, formulario con errores, listado y vista en celular), el código de la vista y de las validaciones, sus decisiones de usabilidad y el mismo enlace al repositorio.
+
+Además, entregue al docente la hoja de trabajo impresa con su nombre.
 
 **Fecha de entrega**
 
-Miércoles 9 de diciembre de 2026, durante la clase (19:00 a 22:00).
+Jueves 17 de diciembre de 2026, durante la clase (19:00 a 22:00).
 
 **Investigación**
 
@@ -260,24 +270,27 @@ Miércoles 9 de diciembre de 2026, durante la clase (19:00 a 22:00).
 
 ## 6. Valoración 02
 
-_Valoración 02 (individual) 20 puntos asignados al criterio de verificación 2_
+_Valoración 02 (individual) 30 puntos asignados al criterio de verificación 2_
 
 **Consigna**
 
 Evaluación práctica individual en el laboratorio LAB05, durante la clase. El docente entregará un programa que funciona pero tiene problemas de diseño:
 
-1. Identifique al menos dos problemas de diseño en el código.
+1. Identifique los dos problemas de diseño del código y anótelos en la hoja de respuestas.
 2. Reorganice el código aplicando los patrones de diseño que correspondan.
-3. Demuestre que el programa sigue funcionando después del cambio.
-4. Defienda oralmente por qué eligió esos patrones y qué mejora aportan.
+3. Demuestre que el programa da la misma salida después del cambio y que soporta los dos cambios indicados en la hoja.
+4. Publique su solución en un repositorio público de GitHub: el código de partida en el primer commit y su solución en los siguientes.
+5. Defienda oralmente por qué eligió esos patrones y qué mejora aportan.
 
 **Puntaje y criterio de verificación**
 
-20 puntos, asignados al criterio 2: "Emplea patrones de diseño, en la solución de casos especiales de implementación de código a través de patrones de diseño".
+30 puntos, asignados al criterio: "Emplea patrones de diseño, en la solución de casos especiales de implementación de código a través de patrones de diseño".
 
 **Material de apoyo**
 
 - **Carpeta:** ["Material de apoyo - Criterio 2"](material/Material%20de%20apoyo%20-%20Criterio%202/README.md).
+
+Documento adjunto en esta tarea: "Ejemplo de entrega - Valoración 02", que muestra la forma del documento que debe entregar, con un caso distinto.
 
 **Eje Transversal**
 
@@ -289,14 +302,19 @@ TIC.
 
 **Rúbrica**
 
-- Identificación de los problemas de diseño (4 puntos).
-- Aplicación correcta de los patrones (8 puntos).
-- El programa funciona después del cambio (4 puntos).
-- Defensa oral (4 puntos).
+- Identificación de los dos problemas de diseño (6 puntos).
+- Aplicación correcta de los patrones (12 puntos).
+- El programa da la misma salida y soporta los dos cambios pedidos (6 puntos).
+- Defensa oral (6 puntos).
 
 **Formato de entrega**
 
-Un archivo PDF en formato APA 7, nombrado nombre.apellido.pdf, con el código antes y después y la explicación, subido al terminar la evaluación.
+Dos cosas, en esta misma tarea:
+
+1. El enlace a su repositorio público de GitHub con la solución, pegado en el texto de la entrega.
+2. Un archivo PDF adjunto, en formato APA 7, nombrado nombre.apellido.pdf, con el problema identificado y el patrón elegido para cada caso, el código antes y después, el diagrama de clases, las capturas de la ejecución (salida original y los dos cambios) y el mismo enlace al repositorio.
+
+Además, entregue al docente la hoja de respuestas impresa con su nombre.
 
 **Fecha de entrega**
 
@@ -308,7 +326,7 @@ Viernes 18 de diciembre de 2026, durante la clase (19:00 a 22:00).
 
 ## 7. Entregable final
 
-_Entregable final (grupal) 20 puntos asignados al criterio de verificación 3_
+_Entregable final (grupal) 5 puntos asignados al criterio de verificación 3_
 
 **Consigna**
 
@@ -321,7 +339,7 @@ En equipos de hasta tres estudiantes, entreguen y defiendan el proyecto formativ
 
 **Puntaje y criterio de verificación**
 
-20 puntos, asignados al criterio 3: "Comprende conceptos de calidad de sistemas, en los ciclos de desarrollo de software en relación a principios de calidad en sistemas".
+5 puntos, asignados al criterio: "Comprende conceptos de calidad de sistemas, en los ciclos de desarrollo de software en relación a principios de calidad en sistemas".
 
 **Material de apoyo**
 
@@ -337,11 +355,10 @@ Emprendedurismo.
 
 **Rúbrica**
 
-- Sistema funcionando y completo (6 puntos).
-- Evidencia de calidad: pruebas y correcciones (6 puntos).
-- Controles de calidad por etapa del desarrollo (3 puntos).
-- Defensa individual y demostración (3 puntos).
-- Informe en formato APA 7 (2 puntos).
+- Sistema funcionando y completo (1 punto).
+- Evidencia de calidad: pruebas y correcciones (2 puntos).
+- Controles de calidad por etapa del desarrollo (1 punto).
+- Defensa individual, demostración e informe en formato APA 7 (1 punto).
 
 **Formato de entrega**
 

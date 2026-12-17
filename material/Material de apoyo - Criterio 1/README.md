@@ -1,6 +1,6 @@
 # Material de apoyo – Criterio 1
 
-**Criterio 1 (20 %):** desarrolla interfaces de usuario acordes a la naturaleza del sistema y a las
+**Criterio de interfaces de usuario (30 % de la nota):** desarrolla interfaces de usuario acordes a la naturaleza del sistema y a las
 solicitudes del cliente, según estándares de usabilidad y amigabilidad.
 
 Sirve para la [Actividad 01](../../05-actividades.md#1-actividad-01) y la

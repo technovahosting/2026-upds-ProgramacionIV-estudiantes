@@ -29,36 +29,40 @@ Sistemas, Universidad Privada Domingo Savio, sede Santa Cruz.
 
 ## Material de apoyo por actividad
 
+Las carpetas conservan el número de criterio que aparece en el título de cada tarea del aula virtual.
+
 | Entrega | Material de apoyo |
 |---|---|
-| Actividad 01 y Valoración 01 | [Criterio 1 – Interfaz de usuario](material/Material%20de%20apoyo%20-%20Criterio%201/README.md) |
-| Actividad 02 y Valoración 02 | [Criterio 2 – Patrones de diseño](material/Material%20de%20apoyo%20-%20Criterio%202/README.md), con [los tres casos de la Actividad 02](material/Material%20de%20apoyo%20-%20Criterio%202/Actividad%2002%20-%20Casos%20de%20implementaci%C3%B3n.md) |
-| Actividad 03 | [Criterio 3 – Calidad de sistemas](material/Material%20de%20apoyo%20-%20Criterio%203/README.md), con [plantillas del plan de calidad](material/Material%20de%20apoyo%20-%20Criterio%203/Plantillas%20del%20plan%20de%20calidad.md) y la [práctica de pruebas unitarias paso a paso](material/Material%20de%20apoyo%20-%20Criterio%203/Pr%C3%A1ctica%20-%20Pruebas%20unitarias%20paso%20a%20paso.md) |
-| Actividad 04 | [Criterio 4 – Investigación](material/Material%20de%20apoyo%20-%20Criterio%204/README.md) |
+| Actividad 01 y Valoración 01 | [Interfaz de usuario](material/Material%20de%20apoyo%20-%20Criterio%201/README.md) |
+| Actividad 02 y Valoración 02 | [Patrones de diseño](material/Material%20de%20apoyo%20-%20Criterio%202/README.md), con [los tres casos de la Actividad 02](material/Material%20de%20apoyo%20-%20Criterio%202/Actividad%2002%20-%20Casos%20de%20implementaci%C3%B3n.md) |
+| Actividad 03 | [Calidad de sistemas](material/Material%20de%20apoyo%20-%20Criterio%203/README.md), con [plantillas del plan de calidad](material/Material%20de%20apoyo%20-%20Criterio%203/Plantillas%20del%20plan%20de%20calidad.md) y la [práctica de pruebas unitarias paso a paso](material/Material%20de%20apoyo%20-%20Criterio%203/Pr%C3%A1ctica%20-%20Pruebas%20unitarias%20paso%20a%20paso.md) |
+| Actividad 04 | [Investigación](material/Material%20de%20apoyo%20-%20Criterio%204/README.md) |
 | Entregable final | [Proyecto Formativo](material/Proyecto%20Formativo/README.md) |
 
 ## Qué se evalúa
 
+Criterios de verificación del programa oficial de la asignatura:
+
 | Criterio | Peso | Qué debes lograr |
 |---|---|---|
-| 1 | 20 % | Desarrollar interfaces de usuario acordes al sistema y a lo que pide el cliente, con usabilidad. |
-| 2 | 30 % | Emplear patrones de diseño para resolver casos especiales de implementación de código. |
-| 3 | 40 % | Aplicar principios de calidad de sistemas en el ciclo de desarrollo de software. |
-| 4 | 10 % | Se comunicará en clase. |
+| 1. Frameworks | 20 % | Elaborar software de aplicación de escritorio y web, con acceso a datos, usando frameworks multiplataforma. |
+| 2. Interfaces de usuario | 30 % | Desarrollar interfaces de usuario acordes al sistema y a lo que pide el cliente, con usabilidad. |
+| 3. Patrones de diseño | 40 % | Emplear patrones de diseño para resolver casos especiales de implementación de código. |
+| 4. Calidad de sistemas | 10 % | Comprender los conceptos de calidad de sistemas en el ciclo de desarrollo de software. |
 
 La nota final es sobre 100 puntos y se aprueba con 51.
 
 ## Calendario de entregas
 
-| Fecha | Entrega | Modalidad | Puntos |
-|---|---|---|---|
-| Mié 2 dic 2026 | Actividad 01 – Interfaz de usuario | Individual | 10 |
-| Lun 7 dic 2026 | Actividad 02 – Patrones de diseño | Individual | 10 |
-| Mié 9 dic 2026 | Valoración 01 – Interfaz (en clase) | Individual | 10 |
-| Lun 14 dic 2026 | Actividad 03 – Plan de calidad | Grupal | 20 |
-| Mié 16 dic 2026 | Actividad 04 – Investigación | Individual | 10 |
-| Vie 18 dic 2026 | Valoración 02 – Patrones (en clase) | Individual | 20 |
-| Mar 22 dic 2026 | Entregable final – Proyecto formativo | Grupal | 20 |
+| Fecha | Entrega | Modalidad | Criterio | Puntos |
+|---|---|---|---|---|
+| Mié 2 dic 2026 | Actividad 01 – Interfaz de usuario | Individual | Interfaces de usuario | 15 |
+| Lun 7 dic 2026 | Actividad 02 – Patrones de diseño | Individual | Patrones de diseño | 10 |
+| Lun 14 dic 2026 | Actividad 03 – Plan de calidad | Grupal | Calidad de sistemas | 5 |
+| Mié 16 dic 2026 | Actividad 04 – Investigación | Individual | Frameworks | 20 |
+| Jue 17 dic 2026 | Valoración 01 – Interfaz (en clase) | Individual | Interfaces de usuario | 15 |
+| Vie 18 dic 2026 | Valoración 02 – Patrones (en clase) | Individual | Patrones de diseño | 30 |
+| Mar 22 dic 2026 | Entregable final – Proyecto formativo | Grupal | Calidad de sistemas | 5 |
 
 La defensa del proyecto es en clase el 22 y 23 de diciembre.
 

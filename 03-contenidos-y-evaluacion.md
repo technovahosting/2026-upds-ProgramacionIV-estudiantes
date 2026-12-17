@@ -5,131 +5,141 @@
 - **Asignatura:** Programación IV
 - **Grupo:** Presencial/Noche/F89333
 - **Periodo:** 2026 / 2 / 5
+- **Semestre:** Séptimo
 - **Modalidad:** Presencial
+- **Ciclo:** Tercero
 - **Carrera:** Ingeniería de Sistemas
 - **Facultad:** Ingeniería
 - **Docente:** David Serrudo Terrazas
+- **Código:** SIS-0124
+- **Créditos:** 6
+- **Horas (HT / HP / Total):** 40 / 80 / 120
+- **Pre-requisitos:** Programación III
+- **Co-requisito:** Tecnología Web II, Aplicaciones Móviles I
 
-**Nodo problematizador:** El desarrollo de software con interfaces poco usables, sin patrones de diseño y sin controles de calidad produce sistemas difíciles de usar y de mantener, con defectos que afectan a las organizaciones del entorno.
+**Nodo problematizador:** La codificación de software sin el uso de una metodología adecuada genera pérdida de tiempo y retrasos en la entrega puntual de soluciones informáticas al cliente.
 
 ## II. Competencias
 
-**Competencias genéricas:** Investigación, Ética y Prosocialidad, Medioambiente, Emprendedurismo y TIC.
+**Competencias genéricas:** Investigación, Ética y Prosocialidad, Medioambiente, Emprendedurismo y NTICs.
 
-**Micro competencia específica:** Desarrolla software con interfaces de usuario usables, aplicando patrones de diseño y principios de calidad de sistemas en el ciclo de desarrollo, para atender necesidades de organizaciones del contexto.
+**Micro competencia específica:** Desarrolla soluciones informáticas en base a patrones de diseño, con interfaces de usuario apropiadas para satisfacer la solicitud del cliente, tomando en cuenta estándares de calidad de desarrollo y el uso de frameworks.
 
 **Criterios de verificación:**
 
-1. (20 %) Desarrolla interfaces de usuario, acordes a la naturaleza del sistema y solicitudes del cliente según estándares de usabilidad y amigabilidad.
-2. (30 %) Emplea patrones de diseño, en la solución de casos especiales de implementación de código a través de patrones de diseño.
-3. (40 %) Comprende conceptos de calidad de sistemas, en los ciclos de desarrollo de software en relación a principios de calidad en sistemas.
-4. (10 %) Se comunicará en clase.
+1. (20 %) Elabora software de aplicación para computadoras de escritorio y web, con acceso a datos utilizando frameworks orientados a multiplataforma.
+2. (30 %) Desarrolla interfaces de usuario, acordes a la naturaleza del sistema y solicitudes del cliente según estándares de usabilidad y amigabilidad.
+3. (40 %) Emplea patrones de diseño, en la solución de casos especiales de implementación de código a través de patrones de diseño.
+4. (10 %) Comprende conceptos de calidad de sistemas, en los ciclos de desarrollo de software en relación a principios de calidad en sistemas.
 
 **Evidencia de producto:**
 
-- Prototipos e interfaces de usuario funcionando
-- Reporte de casos resueltos con patrones de diseño
-- Plan de calidad y registro de pruebas
-- Informe de investigación en el área
-- Proyecto formativo: sistema funcionando, con su código en un repositorio
+- Solución informática, donde se evidencie la utilización de frameworks.
+- Interfaces de usuario.
+- Informes de casos de estudio.
+- Resumen de conceptos de calidad en el desarrollo de software.
 
 ## III. Saberes esenciales
 
-### 1. Interfaces de usuario y usabilidad
+### 1. Frameworks
 
 **Conocer**
 
-- 1.1. Naturaleza del sistema y solicitudes del cliente
-- 1.2. Principios y estándares de usabilidad y amigabilidad
-- 1.3. Prototipado de interfaces
-- 1.4. Componentes, formularios y validación
-- 1.5. Diseño adaptable y accesibilidad
-- 1.6. Evaluación de la interfaz con usuarios
+- 1.1. Definición de frameworks.
+- 1.2. Tipos de frameworks según su finalidad (escritorio, web, móvil).
+- 1.3. Línea temporal de los frameworks para escritorio.
+- 1.4. Frameworks más utilizados.
+- 1.5. Instalación y configuración.
+- 1.6. Aplicación de frameworks en software de escritorio.
+- 1.7. Patrones de Arquitectura de Software.
+- 1.8. Modelo Vista Controlador (MVC).
+- 1.9. Interacción de componentes.
 
 **Hacer**
 
-- Diseña e implementa interfaces de usuario según lo solicitado por el cliente
+- Identifica los tipos de frameworks según su finalidad (escritorio, web, móvil) sus diferencias y utilidades.
+- Instala, configura y crea software utilizando un framework de desarrollo, para aplicaciones de escritorio.
 
-### 2. Patrones de diseño
+### 2. Diseño de interfaz de usuario
 
 **Conocer**
 
-- 2.1. Principios de diseño orientado a objetos (SOLID)
-- 2.2. Patrones creacionales: Singleton, Factory Method, Builder
-- 2.3. Patrones estructurales: Adapter, Facade, Decorator
-- 2.4. Patrones de comportamiento: Strategy, Observer, Command
-- 2.5. Patrones de arquitectura: MVC, Repository e inyección de dependencias
-- 2.6. Refactorización de código hacia patrones
+- 2.1. Factores que condicionan el diseño: tipos de usuarios, áreas de trabajo, factores humanos e interacción general.
+- 2.2. Directrices y estrategias para el diseño.
+- 2.3. Visualización de la información: entrada de datos y estándares de interfaz.
+- 2.4. Diseño centrado en el usuario.
+- 2.5. Usabilidad y evaluación de interfaces.
+- 2.6. Nuevas tendencias.
 
 **Hacer**
 
-- Resuelve casos especiales de implementación aplicando el patrón de diseño adecuado
+- Diseña mediante mockups interfaces, acorde al público objetivo de la solución de software.
+- Identifica, codifica y presenta, elementos gráficos para distintas soluciones de software.
+- Desarrolla un pensamiento crítico de evaluación de interfaces de usuario.
+- Plantea mejoras a interfaces ya diseñadas, apoyándose en una base teórica de condiciones de diseño.
 
-### 3. Calidad de sistemas en el ciclo de desarrollo
+### 3. Patrón de diseño
 
 **Conocer**
 
-- 3.1. Conceptos y principios de calidad de software
-- 3.2. Modelos y normas de calidad (ISO/IEC 25010)
-- 3.3. La calidad en cada etapa del ciclo de desarrollo
-- 3.4. Tipos y niveles de prueba
-- 3.5. Pruebas automatizadas
-- 3.6. Código limpio, revisión de código y métricas
-- 3.7. Gestión de defectos
+- 3.1. Concepto de patrones de diseño.
+- 3.2. Identificación del problema.
+- 3.3. Tipos de patrones de diseño: creacionales, estructurales y de comportamiento.
+- 3.4. Consideraciones de aplicación de patrones de diseño.
 
 **Hacer**
 
-- Elabora y ejecuta el plan de calidad de un sistema
-- Diseña, automatiza y ejecuta pruebas, y registra la corrección de defectos
+- Reconoce e identifica patrones de diseño.
+- Aplica soluciones con los tres tipos de patrones.
 
-### 4. Proyecto integrador
+### 4. Calidad de sistemas
 
 **Conocer**
 
-- 4.1. Integración de interfaz, patrones de diseño y calidad en un sistema
-- 4.2. Control de versiones y trabajo en equipo
-- 4.3. Publicación del sistema
-- 4.4. Documentación técnica e investigación aplicada
+- 4.1. Concepto calidad de sistemas.
+- 4.2. La calidad de sistemas, más allá del Data Quality.
+- 4.3. Modelos clásicos.
+- 4.4. Normas ISO.
+- 4.5. Calidad de las personas.
+- 4.6. Técnicas y herramientas de calidad en procesos de desarrollo de software.
 
 **Hacer**
 
-- Integra, publica, documenta y defiende un sistema para una organización del medio
+- Comprende la necesidad de la construcción de software de calidad.
+- Identificación de los modelos clásicos.
+- Desarrolla un análisis crítico de las normas ISO (25000).
+- Conoce y utiliza herramientas de calidad en procesos de desarrollo.
 
 **Ser (común a todos los bloques)**
 
-- Razonamiento crítico.
-- Compromiso ético con el manejo de la información.
-- Inclinación al aprendizaje autónomo.
-- Adaptación a nuevas situaciones o escenarios de trabajo.
-- Creatividad.
-- Iniciativa por la calidad y la mejora continua.
-- Responsabilidad en la entrega de las tareas asignadas.
+- Creatividad para plantear soluciones.
+- Predisposición a la investigación y búsqueda de nuevos conocimientos y herramientas.
+- Apertura para la búsqueda y utilización de recursos tecnológicos existentes.
+- Cumplir con las tareas asignadas.
+- Honestidad en el desarrollo de sus trabajos.
+- Disciplina en cumplimiento de deberes formales.
 
 **Convivir (común a todos los bloques)**
 
-- Valora la importancia del trabajo en equipo.
-- Respeta las decisiones y opiniones ajenas.
-- Se relaciona y comunica de forma asertiva con compañeros, usuarios y clientes.
+- Trabajar en equipo.
+- Adaptarse a diferentes ambientes y equipos de trabajo.
 
 ## IV. Estrategias de enseñanza y aprendizaje
 
-- Clases prácticas en laboratorio.
+- Clases prácticas.
 - Método basado en problemas del contexto.
-- Proyecto formativo desarrollado durante el módulo.
-- Análisis de casos y resolución de problemas.
-- Revisión de código entre pares.
-- Trabajo en equipo y retroalimentación.
+- Técnicas de presentación, trabajo en equipo, retroalimentación, etc.
 - Motivación al autoaprendizaje.
-- Revisión de materiales y recursos de internet.
+- Clase invertida, en el uso de frameworks de desarrollo.
+- Ver documentales.
+- Revisión de internet.
 
 ## V. Recursos didácticos
 
-- Laboratorio de computadoras.
-- Herramientas de TIC y plataformas virtuales.
-- Lenguajes de programación, frameworks y herramientas de prototipado y de pruebas.
-- Repositorios de código con control de versiones.
-- Multimedia, diapositivas, videos, etc.
-- Bibliografía de referencia.
+- Pizarra, marcadores.
+- Multimedia, imágenes fijas proyectadas en diapositivas, fotografías, videos.
+- Código fuente de aplicaciones ejemplo.
+- Laboratorio de computación.
 
 ## VI. Sistema de evaluación
 
@@ -162,49 +172,56 @@
 
 ### Matriz 1 (valoración: 20)
 
+**Criterio de verificación:** Elabora software de aplicación para computadoras de escritorio y web, con acceso a datos utilizando frameworks orientados a multiplataforma.
+
+| Nivel de dominio | Descripción |
+|---|---|
+| Pre-formal (1-4) | Comprende la necesidad de utilización de frameworks de desarrollo de manera general. |
+| Receptivo (5-8) | Analiza programas que solo funcionan en una plataforma, utilizando un framework de desarrollo sin justificar su elección. |
+| Resolutivo (o básico) (9-12) | Crea programas multiplataforma, utilizando frameworks de desarrollo, sin poder defender el porqué de su elección. |
+| Autónomo (13-16) | Crea programas multiplataforma, utilizando frameworks de desarrollo, basado en un análisis crítico del problema que soluciona la aplicación. |
+| Estratégico (17-20) | Crea programas multiplataforma, utilizando frameworks de desarrollo, basado en un análisis crítico del problema que soluciona la aplicación. Defendiendo su elección ante el grupo y opinando constructivamente sobre las soluciones de sus compañeros. |
+
+### Matriz 2 (valoración: 30)
+
 **Criterio de verificación:** Desarrolla interfaces de usuario, acordes a la naturaleza del sistema y solicitudes del cliente según estándares de usabilidad y amigabilidad.
 
 | Nivel de dominio | Descripción |
 |---|---|
-| Pre-formal (1-4) | Identifica los elementos de una interfaz de usuario. |
-| Receptivo (5-10) | Describe los principios de usabilidad y amigabilidad de una interfaz. |
-| Resolutivo (o básico) (11-13) | Desarrolla interfaces básicas que cumplen parte de lo solicitado por el cliente. |
-| Autónomo (14-16) | Desarrolla interfaces acordes a la naturaleza del sistema y a lo solicitado por el cliente, aplicando estándares de usabilidad. |
-| Estratégico (17-20) | Desarrolla interfaces usables y amigables, las evalúa con usuarios y justifica sus decisiones de diseño frente al cliente. |
+| Pre-formal (1-6) | Identifica interfaces de usuario, sin realizar un análisis sobre el uso de la aplicación. |
+| Receptivo (7-12) | Relaciona interfaces de usuario, en base a un análisis crítico del usuario que utilizará la aplicación. |
+| Resolutivo (o básico) (13-18) | Desarrolla interfaces de usuario, en base a un análisis crítico del usuario que utilizará la aplicación. |
+| Autónomo (19-24) | Desarrolla interfaces de usuario, en base a un análisis crítico del usuario que utilizará la aplicación, usando directrices y estrategias de diseño y usabilidad. |
+| Estratégico (25-30) | Desarrolla interfaces de usuario, en base a un análisis crítico del usuario que utilizará la aplicación, usando directrices y estrategias de diseño y usabilidad. Opinando de manera constructiva los diseños de sus compañeros y aportando en su mejora. |
 
-### Matriz 2 (valoración: 30)
+### Matriz 3 (valoración: 40)
 
 **Criterio de verificación:** Emplea patrones de diseño, en la solución de casos especiales de implementación de código a través de patrones de diseño.
 
 | Nivel de dominio | Descripción |
 |---|---|
-| Pre-formal (1-7) | Identifica algunos patrones de diseño por su nombre. |
-| Receptivo (8-15) | Describe el propósito y la estructura de los patrones de diseño más comunes. |
-| Resolutivo (o básico) (16-20) | Emplea patrones de diseño en casos sencillos, con ayuda de ejemplos. |
-| Autónomo (21-25) | Emplea el patrón de diseño adecuado en casos especiales de implementación y justifica su elección. |
-| Estratégico (26-30) | Emplea y combina patrones de diseño para reorganizar código existente, evaluando ventajas y costos de cada alternativa. |
+| Pre-formal (1-8) | Comprende qué son los patrones de diseño y su utilidad. |
+| Receptivo (9-16) | Aplica patrones a problemas de diseño, de manera empírica, sin realizar un análisis. |
+| Resolutivo (o básico) (17-24) | Soluciona problemas de diseño y desarrolla las mismas, usando patrones de diseño, a través de un análisis simple del problema, pero no del contexto. |
+| Autónomo (25-32) | Soluciona problemas de diseño y desarrolla las mismas, usando patrones de diseño, acordes a la situación, sustentando su decisión con un análisis situacional. |
+| Estratégico (33-40) | Soluciona problemas de diseño y desarrolla las mismas, usando patrones de diseño, acordes a la situación, sustentando su decisión en análisis grupales, y opinando sobre soluciones de sus compañeros. |
 
-### Matriz 3 (valoración: 40)
+### Matriz 4 (valoración: 10)
 
 **Criterio de verificación:** Comprende conceptos de calidad de sistemas, en los ciclos de desarrollo de software en relación a principios de calidad en sistemas.
 
 | Nivel de dominio | Descripción |
 |---|---|
-| Pre-formal (1-9) | Menciona conceptos básicos de calidad de sistemas. |
-| Receptivo (10-20) | Describe los principios de calidad y las etapas del ciclo de desarrollo de software. |
-| Resolutivo (o básico) (21-27) | Aplica controles básicos de calidad (casos de prueba) en alguna etapa del desarrollo. |
-| Autónomo (28-33) | Aplica principios de calidad en todo el ciclo de desarrollo: atributos de calidad, pruebas y corrección de defectos. |
-| Estratégico (34-40) | Planifica y ejecuta la calidad de un sistema completo, con pruebas automatizadas y evidencia, y propone mejoras al proceso de desarrollo. |
+| Pre-formal (1-2) | Reconoce la importancia de la calidad en el desarrollo de software. |
+| Receptivo (3-4) | Identifica medidas de calidad en el desarrollo de software. |
+| Resolutivo (o básico) (5-6) | Comprende medidas de calidad, en las fases de desarrollo de software, con supervisión del docente. |
+| Autónomo (7-8) | Aplica medidas de calidad, en las fases de desarrollo de software, de manera independiente. |
+| Estratégico (9-10) | Aplica medidas de calidad, en las fases de desarrollo de software, de manera independiente. Pudiendo justificar las medidas que toma y sus implicaciones a futuro, opinando también en los análisis de sus compañeros. |
 
 ## VII. Bibliografía
 
-- Gamma, E., Helm, R., Johnson, R. y Vlissides, J. Design Patterns: Elements of Reusable Object-Oriented Software. Addison-Wesley, 1994.
-- Freeman, E. y Robson, E. Head First Design Patterns. 2da Edición. O'Reilly Media, 2020.
-- Fowler, M. Refactoring: Improving the Design of Existing Code. 2da Edición. Addison-Wesley, 2018.
-- Martin, R. C. Código limpio: manual de estilo para el desarrollo ágil de software. Anaya Multimedia, 2012.
-- Krug, S. No me hagas pensar: una aproximación a la usabilidad en la web. 3ra Edición. Anaya Multimedia, 2014.
-- Nielsen, J. Usability Engineering. Morgan Kaufmann, 1993.
-- Pressman, R. y Maxim, B. Ingeniería del software: un enfoque práctico. 9na Edición. McGraw-Hill, 2021.
-- Sommerville, I. Ingeniería de software. 9na Edición. Pearson, 2011.
-- Myers, G., Sandler, C. y Badgett, T. The Art of Software Testing. 3ra Edición. Wiley, 2011.
-- ISO/IEC 25010:2011. Systems and software Quality Requirements and Evaluation (SQuaRE) – System and software quality models.
+- Delgado, J. J. (2014). Diseño de sistemas interactivos centrados en el usuario. UOC.
+- Gamma, E. (2005). Patrones de diseño: elementos de software orientado a objetos reutilizable. Pearson Educación.
+- Iturralde, O. (2016). Introducción a los patrones de diseño: un enfoque práctico. CreateSpace Independent Publishing Platform.
+- Martínez, E. P. (2015). Desarrollo de aplicaciones mediante framework de Spring. RA-MA.
+- Varios. (2015). Calidad de sistemas de información. RA-MA.

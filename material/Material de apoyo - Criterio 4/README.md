@@ -1,6 +1,6 @@
 # Material de apoyo – Criterio 4
 
-**Criterio 4 (10 %):** trabajo de investigación.
+**Actividad 04 (20 puntos):** trabajo de investigación.
 
 Sirve para la [Actividad 04](../../05-actividades.md#4-actividad-04): un trabajo de 4 a 6 páginas con
 estructura IMRyD que responde a la pregunta **¿qué prácticas de calidad y de diseño aplican los equipos de
@@ -10,11 +10,11 @@ desarrollo de software de nuestro medio?**
 
 | Sección | Qué responde | Qué debe contener | Rúbrica |
 |---|---|---|---|
-| Introducción | ¿Qué se investigó y por qué? | Contexto, pregunta de investigación y objetivo. Lo que dicen las fuentes sobre prácticas de calidad y de diseño, con citas. | 2 puntos |
-| Método | ¿Cómo se hizo? | Las fuentes revisadas y cómo se eligieron. A quién se consultó (cargo y tipo de organización), con qué instrumento y cuándo. | 2 puntos |
-| Resultados | ¿Qué se encontró? | Lo que respondió la persona consultada, sin opinar todavía. Use una tabla. | 3 puntos |
-| Discusión | ¿Qué significa? | Comparación entre las fuentes y la práctica: en qué coinciden, en qué no y por qué. Conclusiones propias y límites del trabajo. | 2 puntos |
-| Referencias | | Todas las fuentes citadas, en formato APA 7. | 1 punto |
+| Introducción | ¿Qué se investigó y por qué? | Contexto, pregunta de investigación y objetivo. Lo que dicen las fuentes sobre prácticas de calidad y de diseño, con citas. | 4 puntos |
+| Método | ¿Cómo se hizo? | Las fuentes revisadas y cómo se eligieron. A quién se consultó (cargo y tipo de organización), con qué instrumento y cuándo. | 4 puntos |
+| Resultados | ¿Qué se encontró? | Lo que respondió la persona consultada, sin opinar todavía. Use una tabla. | 6 puntos |
+| Discusión | ¿Qué significa? | Comparación entre las fuentes y la práctica: en qué coinciden, en qué no y por qué. Conclusiones propias y límites del trabajo. | 4 puntos |
+| Referencias | | Todas las fuentes citadas, en formato APA 7. | 2 puntos |
 
 ## Fuentes (mínimo cinco)
 

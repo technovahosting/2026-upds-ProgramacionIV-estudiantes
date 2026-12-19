@@ -46,12 +46,12 @@ TIC.
 
 - **ODS 9:** Industria, innovación e infraestructura.
 
-**Rúbrica**
+Rúbrica (instanciada en esta tarea; se califica sobre 100 y la nota se convierte al puntaje de la tarea; cada criterio tiene cuatro niveles: inicial, en desarrollo, logrado y destacado)
 
-- Prototipo de las tres pantallas (4 puntos).
-- Pantallas implementadas y adaptables (6 puntos).
-- Justificación de las decisiones de usabilidad (3 puntos).
-- Informe en formato APA 7 (2 puntos).
+- Prototipo de las tres pantallas (28 puntos).
+- Pantallas implementadas y adaptables (40 puntos).
+- Justificación de las decisiones de usabilidad (20 puntos).
+- Informe en formato APA 7 (12 puntos).
 
 **Formato de entrega**
 
@@ -94,12 +94,12 @@ TIC.
 
 - **ODS 4:** Educación de calidad.
 
-**Rúbrica**
+Rúbrica (instanciada en esta tarea; se califica sobre 100 y la nota se convierte al puntaje de la tarea; cada criterio tiene cuatro niveles: inicial, en desarrollo, logrado y destacado)
 
-- Identificación del problema y elección justificada del patrón (3 puntos).
-- Implementación correcta y funcionando (4 puntos).
-- Diagramas de clases (2 puntos).
-- Informe en formato APA 7 (1 punto).
+- Identificación del problema y elección justificada del patrón (28 puntos).
+- Implementación correcta y funcionando (40 puntos).
+- Diagramas de clases (20 puntos).
+- Informe en formato APA 7 (12 puntos).
 
 **Formato de entrega**
 
@@ -143,13 +143,13 @@ En equipos de hasta tres estudiantes, elaboren y ejecuten el plan de calidad del
 
 - **ODS 9:** Industria, innovación e infraestructura.
 
-**Rúbrica**
+Rúbrica (instanciada en esta tarea; se califica sobre 100 y la nota se convierte al puntaje de la tarea; cada criterio tiene cuatro niveles: inicial, en desarrollo, logrado y destacado)
 
-- Atributos de calidad y forma de medirlos (1 punto).
-- Casos de prueba diseñados (1 punto).
-- Pruebas automatizadas ejecutadas (1 punto).
-- Registro de defectos y correcciones (1 punto).
-- Informe en formato APA 7 (1 punto).
+- Atributos de calidad y forma de medirlos (20 puntos).
+- Casos de prueba diseñados (20 puntos).
+- Pruebas automatizadas ejecutadas (20 puntos).
+- Registro de defectos y correcciones (20 puntos).
+- Informe en formato APA 7 (20 puntos).
 
 **Formato de entrega**
 
@@ -192,13 +192,13 @@ Investigación.
 
 - **ODS 8:** Trabajo decente y crecimiento económico.
 
-**Rúbrica**
+Rúbrica (instanciada en esta tarea; se califica sobre 100 y la nota se convierte al puntaje de la tarea; cada criterio tiene cuatro niveles: inicial, en desarrollo, logrado y destacado)
 
-- Introducción y pregunta de investigación (4 puntos).
-- Método: fuentes y consulta realizada (4 puntos).
-- Resultados presentados con claridad (6 puntos).
-- Discusión y conclusiones propias (4 puntos).
-- Citas y referencias en formato APA 7 (2 puntos).
+- Introducción y pregunta de investigación (20 puntos).
+- Método: fuentes y consulta realizada (20 puntos).
+- Resultados presentados con claridad (28 puntos).
+- Discusión y conclusiones propias (20 puntos).
+- Citas y referencias en formato APA 7 (12 puntos).
 
 **Formato de entrega**
 
@@ -244,12 +244,12 @@ TIC.
 
 - **ODS 9:** Industria, innovación e infraestructura.
 
-**Rúbrica**
+Rúbrica (instanciada en esta tarea; se califica sobre 100 y la nota se convierte al puntaje de la tarea; cada criterio tiene cuatro niveles: inicial, en desarrollo, logrado y destacado)
 
-- La interfaz cumple lo que pidió el cliente: formulario y listado funcionando (6 puntos).
-- Validaciones y mensajes al usuario (4 puntos).
-- Diseño adaptable a celular y computadora (3 puntos).
-- Explicación oral de sus decisiones (2 puntos).
+- La interfaz cumple lo que pidió el cliente: formulario y listado funcionando (40 puntos).
+- Validaciones y mensajes al usuario (28 puntos).
+- Diseño adaptable a celular y computadora (20 puntos).
+- Explicación oral de sus decisiones (12 puntos).
 
 **Formato de entrega**
 
@@ -300,12 +300,12 @@ TIC.
 
 - **ODS 4:** Educación de calidad.
 
-**Rúbrica**
+Rúbrica (instanciada en esta tarea; se califica sobre 100 y la nota se convierte al puntaje de la tarea; cada criterio tiene cuatro niveles: inicial, en desarrollo, logrado y destacado)
 
-- Identificación de los dos problemas de diseño (6 puntos).
-- Aplicación correcta de los patrones (12 puntos).
-- El programa da la misma salida y soporta los dos cambios pedidos (6 puntos).
-- Defensa oral (6 puntos).
+- Identificación de los dos problemas de diseño (20 puntos).
+- Aplicación correcta de los patrones (40 puntos).
+- El programa da la misma salida y soporta los dos cambios pedidos (20 puntos).
+- Defensa oral (20 puntos).
 
 **Formato de entrega**
 
@@ -353,12 +353,12 @@ Emprendedurismo.
 
 - **ODS 9:** Industria, innovación e infraestructura.
 
-**Rúbrica**
+Rúbrica (instanciada en esta tarea; se califica sobre 100 y la nota se convierte al puntaje de la tarea; cada criterio tiene cuatro niveles: inicial, en desarrollo, logrado y destacado)
 
-- Sistema funcionando y completo (1 punto).
-- Evidencia de calidad: pruebas y correcciones (2 puntos).
-- Controles de calidad por etapa del desarrollo (1 punto).
-- Defensa individual, demostración e informe en formato APA 7 (1 punto).
+- Sistema funcionando y completo (20 puntos).
+- Evidencia de calidad: pruebas y correcciones (40 puntos).
+- Controles de calidad por etapa del desarrollo (20 puntos).
+- Defensa individual, demostración e informe en formato APA 7 (20 puntos).
 
 **Formato de entrega**
 
